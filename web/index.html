@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOCKERVIEW · Container Console</title>
+    <meta name="description" content="Homelab container console." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 fill=%22%230a0a0a%22/><rect x=%224%22 y=%224%22 width=%228%22 height=%228%22 fill=%22%2322d3ee%22/></svg>" />
+    <script>
+      // Theme + view bootstrap — runs before paint to prevent flash
+      (function () {
+        try {
+          var qs = new URLSearchParams(location.search);
+          var saved = localStorage.getItem("dv-theme");
+          var sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          var qTheme = qs.get("theme");
+          var theme = (qTheme === "light" || qTheme === "dark") ? qTheme : (saved || sys);
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+
+          var qView = qs.get("view");
+          if (qView === "grid" || qView === "list") {
+            var prev = {};
+            try { prev = JSON.parse(localStorage.getItem("dv-settings") || "{}"); } catch (e) {}
+            prev.viewMode = qView;
+            localStorage.setItem("dv-settings", JSON.stringify(prev));
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

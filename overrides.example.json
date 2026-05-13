@@ -1,0 +1,38 @@
+{
+  "_comment": "Copy this file to overrides.json to customize service cards without editing each compose file. Keyed by raw container name (what `docker ps` shows). Container labels override this file; this file overrides defaults. Set hidden:true to remove a container from the list (useful for databases, brokers, sidecars).",
+
+  "jellyfin": {
+    "name": "Jellyfin",
+    "description": "Media server — movies, shows, music",
+    "group": "media",
+    "url": "https://jellyfin.example.com"
+  },
+
+  "paperless-webserver-1": {
+    "name": "Paperless-ngx",
+    "description": "Document archive · OCR · tags",
+    "group": "documents"
+  },
+  "paperless-broker-1": { "hidden": true },
+  "paperless-db-1": { "hidden": true },
+
+  "nextcloud": {
+    "name": "Nextcloud",
+    "description": "Files, calendar, contacts",
+    "group": "documents"
+  },
+  "nextcloud-db": { "hidden": true },
+
+  "gitea": {
+    "name": "Gitea",
+    "description": "Self-hosted Git",
+    "group": "code"
+  },
+  "gitea-db-1": { "hidden": true },
+
+  "portainer": {
+    "name": "Portainer",
+    "description": "Docker management UI",
+    "group": "infra"
+  }
+}

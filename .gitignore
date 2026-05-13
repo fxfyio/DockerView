@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+*.log
+
+# Local agent / editor state — never commit
+.claude/
+.vscode/
+.idea/
+
+# User's real overrides — only the .example file is tracked
+overrides.json

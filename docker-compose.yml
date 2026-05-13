@@ -1,0 +1,27 @@
+services:
+  dockerview:
+    build: .
+    image: dockerview:latest
+    container_name: dockerview
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    # URLs are built client-side from window.location.hostname, so DockerView
+    # automatically uses whichever host you visit it on. Override per-service
+    # via dockerview.url label or overrides.json if needed.
+    #
+    # To run with mock data (no Docker required), uncomment:
+    # environment:
+    #   DOCKERVIEW_MOCK: "1"
+    volumes:
+      # Read-only access to the Docker socket. DockerView only ever reads.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Optional overrides — decorate cards without editing each compose file.
+      # Copy overrides.example.json to overrides.json first, then edit.
+      # (If the file is missing the bind mount will create a junk directory —
+      # safest to `cp overrides.example.json overrides.json` once up front.)
+      - ./overrides.json:/data/overrides.json:ro
+    labels:
+      dockerview.name: "DockerView"
+      dockerview.description: "你正在看的这个页面"
+      dockerview.group: "基础"
